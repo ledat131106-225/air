@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanh toán · AirSense Pro</title>
+<meta name="description" content="Trang thanh toán mô phỏng cho máy giám sát chất lượng không khí AirSense Pro: chọn gói, nhập thông tin, thanh toán COD, chuyển khoản QR, ví điện tử hoặc thẻ.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>">
+<link rel="stylesheet" href="thanh-toan.css">
+</head>
+<body>
+
+<div class="topbar">Miễn phí vận chuyển đơn từ <b>1.000.000đ</b> · Nhập mã <b>AIR10</b> giảm thêm 10%</div>
+
+<header class="nav">
+  <a class="brand" href="https://ledat131106-225.github.io/airsense-pro/">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M30 6C18 14 16 28 24 38c10-4 16-16 6-32z" fill="#3fae49"/><path d="M36 14c-6 8-4 18 4 24 8-6 6-16-4-24z" fill="#79cf6a"/><path d="M6 44c10-6 22-4 30 2 8 6 16 4 22-2-4 12-18 16-30 10-8-4-14-6-22-10z" fill="#5b9be6"/></svg>
+    <span>AirSense <em>Pro</em></span>
+  </a>
+  <ol class="steps" aria-label="Các bước mua hàng">
+    <li class="done">Giỏ hàng</li>
+    <li class="active" id="stepPay">Thanh toán</li>
+    <li id="stepDone">Hoàn tất</li>
+  </ol>
+  <a class="back" href="https://ledat131106-225.github.io/airsense-pro/">← Quay lại cửa hàng</a>
+</header>
+
+<section class="hero">
+  <img src="img/airsense-banner.png" alt="Banner AirSense Pro: không khí trong lành, cuộc sống an lành, đo đa chỉ số PM2.5, CO2, nhiệt độ, độ ẩm và kết nối ứng dụng tiếng Việt">
+</section>
+
+<main class="wrap" id="checkout">
+
+  <!-- CỘT TRÁI -->
+  <div class="col-main">
+    <form id="payForm" novalidate>
+
+      <section class="card">
+        <h2><span class="num">1</span> Chọn gói sản phẩm</h2>
+        <div class="packs">
+          <label class="pack">
+            <input type="radio" name="pack" value="1" checked>
+            <span class="pack-body">
+              <b>1 máy AirSense Pro</b>
+              <small>Cho một phòng ngủ hoặc bàn làm việc</small>
+              <span class="price">1.290.000đ <s>1.690.000đ</s></span>
+            </span>
+          </label>
+          <label class="pack">
+            <input type="radio" name="pack" value="2">
+            <span class="pack-body">
+              <b>Combo 2 máy</b>
+              <small>Phòng khách và phòng ngủ, tiết kiệm hơn</small>
+              <span class="price">2.390.000đ <s>3.380.000đ</s></span>
+            </span>
+          </label>
+        </div>
+        <div class="qty-row">
+          <span>Số lượng</span>
+          <div class="qty">
+            <button type="button" id="qMinus" aria-label="Giảm">−</button>
+            <output id="qVal">1</output>
+            <button type="button" id="qPlus" aria-label="Tăng">+</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">2</span> Thông tin nhận hàng</h2>
+        <div class="grid2">
+          <label class="field">Họ và tên
+            <input name="name" autocomplete="name" placeholder="Nguyễn Văn A" required>
+            <span class="err">Vui lòng nhập họ tên.</span>
+          </label>
+          <label class="field">Số điện thoại
+            <input name="phone" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required>
+            <span class="err">Số điện thoại chưa đúng (10 số, bắt đầu bằng 0).</span>
+          </label>
+        </div>
+        <label class="field">Email (không bắt buộc)
+          <input name="email" type="email" autocomplete="email" placeholder="ban@example.com">
+        </label>
+        <label class="field">Địa chỉ nhận hàng
+          <input name="addr" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" required>
+          <span class="err">Vui lòng nhập địa chỉ.</span>
+        </label>
+        <label class="field">Ghi chú cho người giao hàng
+          <textarea name="note" rows="2" placeholder="Ví dụ: giao giờ hành chính"></textarea>
+        </label>
+        <p class="hint">Đây là trang demo: thông tin bạn nhập chỉ nằm trong trình duyệt, không được gửi đi hay lưu lại.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">3</span> Phương thức thanh toán</h2>
+        <div class="methods" role="radiogroup">
+          <label class="method"><input type="radio" name="method" value="cod" checked>
+            <span><i class="ic">💵</i><b>Thanh toán khi nhận hàng (COD)</b><small>Trả tiền mặt cho shipper</small></span></label>
+          <label class="method"><input type="radio" name="method" value="bank">
+            <span><i class="ic">🏦</i><b>Chuyển khoản / QR ngân hàng</b><small>Quét mã VietQR bằng app ngân hàng</small></span></label>
+          <label class="method"><input type="radio" name="method" value="wallet">
+            <span><i class="ic">📱</i><b>Ví điện tử</b><small>MoMo, ZaloPay, VNPay</small></span></label>
+          <label class="method"><input type="radio" name="method" value="card">
+            <span><i class="ic">💳</i><b>Thẻ ATM nội địa / Visa / Mastercard</b><small>Qua cổng thanh toán, xác thực OTP</small></span></label>
+        </div>
+
+        <div class="mpanel" id="p-cod">
+          <p>Bạn kiểm tra hàng rồi mới thanh toán. Shipper sẽ gọi trước khi giao. Phí thu hộ (COD) trong demo: <b>0đ</b>.</p>
+        </div>
+
+        <div class="mpanel" id="p-bank" hidden>
+          <div class="bankbox">
+            <svg id="qr" viewBox="0 0 29 29" width="170" height="170" shape-rendering="crispEdges" role="img" aria-label="Mã QR mô phỏng"></svg>
+            <dl>
+              <dt>Ngân hàng</dt><dd>Ngân hàng demo (giả định)</dd>
+              <dt>Số tài khoản</dt><dd>0000 1234 5678</dd>
+              <dt>Chủ tài khoản</dt><dd>CONG TY AIRSENSE PRO</dd>
+              <dt>Số tiền</dt><dd id="bankAmt">0đ</dd>
+              <dt>Nội dung CK</dt><dd id="bankMemo">AIR-XXXXXX</dd>
+            </dl>
+          </div>
+          <p class="hint">Mã QR chỉ mang tính minh họa, không dùng để chuyển tiền thật. Trong hệ thống thật, mã QR sinh theo chuẩn VietQR/NAPAS 247 và đối soát tự động qua nội dung chuyển khoản.</p>
+        </div>
+
+        <div class="mpanel" id="p-wallet" hidden>
+          <div class="wallets">
+            <label><input type="radio" name="wallet" value="MoMo" checked><span class="wchip momo">MoMo</span></label>
+            <label><input type="radio" name="wallet" value="ZaloPay"><span class="wchip zalo">ZaloPay</span></label>
+            <label><input type="radio" name="wallet" value="VNPay"><span class="wchip vnp">VNPay</span></label>
+          </div>
+          <p class="hint">Sau khi bấm thanh toán, hệ thống sẽ chuyển bạn sang cổng của ví để xác nhận. Trong demo, bước này được mô phỏng.</p>
+        </div>
+
+        <div class="mpanel" id="p-card" hidden>
+          <div class="grid2">
+            <label class="field">Số thẻ (số giả)
+              <input name="cardno" inputmode="numeric" maxlength="19" placeholder="4111 1111 1111 1111">
+              <span class="err">Nhập đủ 16 số.</span>
+            </label>
+            <label class="field">Tên in trên thẻ
+              <input name="cardname" placeholder="NGUYEN VAN A">
+            </label>
+            <label class="field">Hết hạn (MM/YY)
+              <input name="exp" inputmode="numeric" maxlength="5" placeholder="12/29">
+              <span class="err">Định dạng MM/YY.</span>
+            </label>
+            <label class="field">CVV
+              <input name="cvv" inputmode="numeric" maxlength="3" placeholder="123" type="password">
+              <span class="err">3 số.</span>
+            </label>
+          </div>
+          <p class="hint warn">Không nhập thẻ thật. Trang này không có máy chủ xử lý và không lưu dữ liệu thẻ.</p>
+        </div>
+      </section>
+
+      <button class="btn pay" type="submit" id="payBtn">Thanh toán <span id="payAmt">0đ</span></button>
+      <p class="secure">🔒 Mô phỏng kết nối mã hóa TLS · Giao dịch demo, không thu tiền thật</p>
+    </form>
+  </div>
+
+  <!-- CỘT PHẢI -->
+  <aside class="col-side">
+    <section class="card sticky">
+      <h2>Đơn hàng của bạn</h2>
+
+      <div class="gallery">
+        <img id="mainImg" src="img/airsense-front.png" alt="Máy AirSense Pro nhìn chính diện, hiển thị Good, PM2.5 12, CO2 620, 26 độ C, độ ẩm 58%">
+        <div class="thumbs">
+          <button type="button" class="on" data-src="img/airsense-front.png" data-alt="Máy AirSense Pro nhìn chính diện"><img src="img/airsense-front.png" alt="Mặt trước"></button>
+          <button type="button" data-src="img/airsense-side.png" data-alt="Máy AirSense Pro nhìn nghiêng, có khe thoát khí"><img src="img/airsense-side.png" alt="Mặt bên"></button>
+          <button type="button" data-src="img/airsense-back.png" data-alt="Mặt sau máy AirSense Pro với cổng USB-C và nút nguồn"><img src="img/airsense-back.png" alt="Mặt sau"></button>
+          <button type="button" data-src="img/airsense-banner.png" data-alt="Banner AirSense Pro và ứng dụng tiếng Việt"><img src="img/airsense-banner.png" alt="Ứng dụng"></button>
+        </div>
+      </div>
+
+      <div class="item">
+        <div>
+          <b id="itemName">AirSense Pro × 1</b>
+          <small>Màu trắng · Bảo hành 12 tháng</small>
+        </div>
+        <span id="itemPrice">1.290.000đ</span>
+      </div>
+
+      <div class="coupon">
+        <input id="couponIn" placeholder="Mã giảm giá (thử AIR10)" aria-label="Mã giảm giá">
+        <button type="button" class="btn ghost" id="couponBtn">Áp dụng</button>
+      </div>
+      <p class="coupon-msg" id="couponMsg" aria-live="polite"></p>
+
+      <dl class="sum">
+        <div><dt>Tạm tính</dt><dd id="sSub">0đ</dd></div>
+        <div><dt>Giảm giá</dt><dd id="sDisc">0đ</dd></div>
+        <div><dt>Phí vận chuyển</dt><dd id="sShip">0đ</dd></div>
+        <div class="total"><dt>Tổng thanh toán</dt><dd id="sTotal">0đ</dd></div>
+      </dl>
+
+      <ul class="trust">
+        <li>🚚 Giao toàn quốc</li>
+        <li>🛡️ Bảo hành 12 tháng</li>
+        <li>↩️ Đổi trả trong 7 ngày</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<!-- HẠ TẦNG THANH TOÁN -->
+<section class="infra">
+  <div class="inner">
+    <p class="kicker">Hạ tầng thanh toán</p>
+    <h2>Tiền đi qua những đâu khi bạn bấm “Thanh toán”?</h2>
+    <p class="lead">Sơ đồ đơn giản hóa luồng một giao dịch thanh toán trực tuyến, từ lúc đặt hàng đến lúc người bán nhận tiền.</p>
+
+    <ol class="flow">
+      <li><i>🧑</i><b>Khách hàng</b><small>Chọn phương thức và xác nhận thanh toán</small></li>
+      <li><i>🛒</i><b>Website AirSense Pro</b><small>Tạo đơn, mã đơn và số tiền</small></li>
+      <li><i>🔀</i><b>Cổng thanh toán</b><small>Mã hóa, định tuyến, trả kết quả</small></li>
+      <li><i>🏛️</i><b>Ngân hàng / ví điện tử</b><small>Xác thực OTP, kiểm tra số dư, trừ tiền</small></li>
+      <li><i>✅</i><b>Người bán</b><small>Nhận tiền, đối soát, giao hàng</small></li>
+    </ol>
+
+    <div class="infra-grid">
+      <article>
+        <h3>Phương thức và cách đối soát</h3>
+        <table>
+          <thead><tr><th>Phương thức</th><th>Xác nhận</th><th>Phí (giả định)</th></tr></thead>
+          <tbody>
+            <tr><td>COD</td><td>Shipper thu tiền, đối soát với đơn vị vận chuyển</td><td>0đ</td></tr>
+            <tr><td>QR / chuyển khoản</td><td>Tự động theo nội dung chuyển khoản</td><td>0đ</td></tr>
+            <tr><td>Ví điện tử</td><td>Cổng ví trả kết quả về website</td><td>~1,5% đơn</td></tr>
+            <tr><td>Thẻ nội địa / quốc tế</td><td>OTP 3-D Secure qua ngân hàng phát hành</td><td>~2,5% đơn</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">Mức phí chỉ là giả định để minh họa, người mua không phải trả thêm trong demo.</p>
+      </article>
+      <article>
+        <h3>Lớp bảo mật</h3>
+        <ul class="ticks">
+          <li>Dữ liệu thẻ nhập trên trang của cổng thanh toán, website bán hàng không giữ số thẻ.</li>
+          <li>Kết nối mã hóa TLS giữa trình duyệt, cổng và ngân hàng.</li>
+          <li>Xác thực hai lớp bằng OTP hoặc sinh trắc học.</li>
+          <li>Mỗi đơn có mã riêng để đối soát và chống trùng giao dịch.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><b>AirSense <em>Pro</em></b> · Không khí trong lành – Cuộc sống an lành.</p>
+  <p>Hotline: 1900 0000 · Thứ 2 – Thứ 7, 8:00–21:00 · Bảo hành 12 tháng</p>
+  <p class="small">Trang demo cho bài tập lớn môn Thương mại điện tử. Giá, khuyến mãi, hotline, mức phí và chính sách là giả định. Thanh toán chỉ là mô phỏng: không thu tiền và không gửi hay lưu thông tin của bạn.</p>
+</footer>
+
+<!-- MÀN HÌNH XỬ LÝ + THÀNH CÔNG -->
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div id="processing">
+      <div class="spinner"></div>
+      <h3 id="mTitle">Đang xử lý giao dịch…</h3>
+      <ol class="proc" id="procList">
+        <li>Khởi tạo giao dịch</li>
+        <li>Mã hóa và gửi tới cổng thanh toán</li>
+        <li>Ngân hàng / ví xác thực</li>
+        <li>Nhận kết quả và xác nhận đơn</li>
+      </ol>
+    </div>
+    <div id="success" hidden>
+      <div class="ok">✓</div>
+      <h3>Đặt hàng thành công!</h3>
+      <p class="muted" id="okMsg"></p>
+      <dl class="receipt">
+        <div><dt>Mã đơn hàng</dt><dd id="rCode"></dd></div>
+        <div><dt>Mã giao dịch</dt><dd id="rTxn"></dd></div>
+        <div><dt>Phương thức</dt><dd id="rMethod"></dd></div>
+        <div><dt>Sản phẩm</dt><dd id="rItem"></dd></div>
+        <div><dt>Người nhận</dt><dd id="rName"></dd></div>
+        <div><dt>Tổng thanh toán</dt><dd id="rTotal"></dd></div>
+        <div><dt>Thời gian</dt><dd id="rTime"></dd></div>
+      </dl>
+      <div class="actions">
+        <button class="btn" type="button" id="newOrder">Đặt đơn mới</button>
+        <a class="btn ghost" href="https://ledat131106-225.github.io/airsense-pro/">Về cửa hàng</a>
+      </div>
+      <p class="hint">Giao dịch mô phỏng, không có tiền nào được chuyển.</p>
+    </div>
+  </div>
+</div>
+
+<script src="thanh-toan.js"></script>
+</body>
+</html>
